@@ -35,5 +35,5 @@ char Address[100];
 Date date;
 Relation relation;
 } Contact ;
-
+void addContact(Contact *c, int id);
 #endif
