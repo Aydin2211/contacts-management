@@ -29,8 +29,17 @@ int main(int argc, char *argv[])
                 count++;
                 printf("Contact added. Total: %d\n", count);
                 break;
-            case 2:
-                printf("Show: coming soon\n");
+                                 case 2:
+                if ( count == 0 )                    // ← add these 5 lines
+                {
+                    printf("No contacts yet.\n");
+                    break;
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    printContact(&list[i]);
+                    printf("\n");
+                }
                 break;
             case 0:                      // the Exit option
                 printf("Goodbye.\n");

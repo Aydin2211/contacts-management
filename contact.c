@@ -20,8 +20,8 @@ void addContact(Contact *c, int id)
     c->phone_number[strcspn(c->phone_number, "\n")] = '\0';
 
         printf("Email: ");
-    fgets(c->email_adress, sizeof(c->email_adress), stdin);
-    c->email_adress[strcspn(c->email_adress, "\n")] = '\0';
+    fgets(c->email_address, sizeof(c->email_address), stdin);
+    c->email_address[strcspn(c->email_address, "\n")] = '\0';
 
         printf("Address: ");
     fgets(c->Address, sizeof(c->Address), stdin);
@@ -44,4 +44,23 @@ void addContact(Contact *c, int id)
     scanf("%d", &r);
     while (getchar() != '\n');
     c->relation = r;                               // which field holds the relation?
+}
+// Prints one contact's details
+void printContact(const Contact *c)
+{
+    printf("ID: %d\n", c->unique_id);
+    printf("Name: %s %s\n", c->name.name, c->name.surname);
+    printf("Phone: %s\n", c->phone_number);
+    printf("Email: %s\n", c->email_address);
+    printf("Address: %s\n", c->Address);
+    printf("Birthday: %d/%d/%d\n", c->date.day, c->date.month, c->date.year);
+
+    printf("Relation: ");
+    switch (c->relation)
+    {
+        case FAMILY:    printf("Family\n");    break;
+        case COWORKER:  printf("Coworker\n");    break;
+        case CLASSMATE: printf("Classmate\n");    break;
+        case FRIEND:    printf("Friend\n");    break;
+    }
 }
