@@ -19,6 +19,7 @@ int main(int argc, char *argv[])
     {
         printf("\n1. Add contact\n");
         printf("2. Show all contacts\n");
+        printf("3. Show number of contacts\n");
         printf("0. Exit\n");
         printf("Choose: ");
 
@@ -61,6 +62,10 @@ int main(int argc, char *argv[])
                 }
                 break;
               
+            case 3:                                  
+                printf("Total contacts: %d\n", count);
+                break;
+
             case 0:                      // the Exit option
                 printf("Goodbye.\n");
                   free(list);
